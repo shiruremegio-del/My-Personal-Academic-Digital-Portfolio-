@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Academic Portfolio | Francyl D. Remegio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: #222222;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 75px 20px 30px;
+            border-bottom: 3px solid #1e3a8a;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #1e3a8a;
+            font-size: clamp(25px, 5vw, 36px);
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 8px 0;
+            color: #0f766e;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #666666;
+        }
+
+        /* HAMBURGER MENU BUTTON */
+        .menu-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 2001;
+            width: 48px;
+            height: 45px;
+            background: #1e3a8a;
+            color: white;
+            border: 2px solid #1e3a8a;
+            border-radius: 8px;
+            font-size: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: #2563eb;
+            transform: scale(1.08);
+        }
+
+        /* SIDEBAR NAVIGATION */
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100%;
+            background: #eff6ff;
+            border-right: 3px solid #1e3a8a;
+            padding: 85px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1500;
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        #sidebar.active {
+            transform: translateX(0);
+        }
+
+        #sidebar a {
+            display: block;
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 12px 15px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            transition: all 0.3s ease;
+        }
+
+        #sidebar a:hover {
+            color: white;
+            background: #1e3a8a;
+            border-color: #172554;
+            padding-left: 25px;
+            transform: translateX(5px);
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.2);
+        }
+
+        /* BACKGROUND OVERLAY */
+        #menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1400;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        #menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* PROFILE CARD */
+        .profile-card {
+            width: min(900px, 92%);
+            margin: 30px auto;
+            padding: 25px;
+            background: #f8fafc;
+            border: 1px solid #dbeafe;
+            border-left: 5px solid #1e3a8a;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.08);
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(30, 58, 138, 0.15);
+        }
+
+        .profile-card h2 {
+            color: #1e3a8a;
+            margin: 0 0 5px;
+        }
+
+        .profile-card p {
+            margin: 5px 0;
+            color: #555555;
+        }
+
+        /* UI BUTTON */
+        .ui-button {
+            display: inline-block;
+            margin-top: 12px;
+            background: #1e3a8a;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .ui-button:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        /* DASHBOARD CARDS */
+        .dashboard {
+            width: min(900px, 92%);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 30px auto;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.07);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            border-color: #1e3a8a;
+            box-shadow: 0 8px 18px rgba(30, 58, 138, 0.13);
+        }
+
+        .dashboard-card h2 {
+            color: #1e3a8a;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .dashboard-card p {
+            color: #666666;
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            width: min(900px, 92%);
+            margin: 30px auto;
+        }
+
+        /* SECTION CARDS */
+        section {
+            background: #ffffff;
+            padding: 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            scroll-margin-top: 18px;
+        }
+
+        section:hover {
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.08);
+        }
+
+        h3.section-title {
+            color: #1e3a8a;
+            font-size: 21px;
+            margin: 0 0 14px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid #0f766e;
+        }
+
+        .intro {
+            padding: 18px 20px;
+            border-left: 4px solid #0f766e;
+            background: #f8fafc;
+        }
+
+        .intro p {
+            margin: 0;
+        }
+
+        /* TABLES */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 11px 13px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2ff;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr {
+            transition: background 0.25s ease;
+        }
+
+        tbody tr:hover {
+            background: #dbeafe;
+        }
+
+        /* REFLECTION */
+        .reflection {
+            padding: 18px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .reflection p {
+            margin: 0;
+        }
+
+        /* SCROLL ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            border-top: 2px solid #1e3a8a;
+            color: #666666;
+            font-size: 14px;
+        }
+
+        footer strong {
+            display: block;
+            color: #1e3a8a;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+        @media (max-width: 600px) {
+            header {
+                padding: 75px 14px 24px;
+            }
+
+            #sidebar {
+                width: 75%;
+                max-width: 270px;
+            }
+
+            main {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .dashboard-card {
+                padding: 15px 8px;
+            }
+
+            section {
+                padding: 16px;
+            }
+
+            th, td {
+                padding: 9px;
+                font-size: 14px;
+            }
+
+            h3.section-title {
+                font-size: 19px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HAMBURGER MENU BUTTON -->
+    <button
+        class="menu-toggle"
+        id="menuButton"
+        onclick="toggleMenu()"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="sidebar">
+        ☰
+    </button>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav id="sidebar" aria-label="Main navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About Me</a>
+        <a href="#accomplishments" onclick="closeMenu()">Accomplishments</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#reflection" onclick="closeMenu()">Reflection</a>
+    </nav>
+
+    <!-- BACKGROUND OVERLAY -->
+    <div id="menu-overlay" onclick="closeMenu()"></div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>MY ACADEMIC PORTFOLIO</h1>
+        <h2>Introduction to Computing</h2>
+        <p>A collection of my learning experiences, projects, and skills</p>
+    </header>
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card">
+        <h2>Welcome, I'm Francyl!</h2>
+        <p>Bachelor of Science in Entertainment and Multimedia Computing</p>
+        <p>1st Year College | Section 1-B</p>
+        <a href="#about" class="ui-button">Explore My Portfolio</a>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <div class="dashboard-card">
+            <h2>03</h2>
+            <p>Academic Activities</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>02</h2>
+            <p>Projects</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>05</h2>
+            <p>Skills</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>06</h2>
+            <p>Portfolio Sections</p>
+        </div>
+
+    </div>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="home">
+            <h3 class="section-title">1. HOME</h3>
+            <div class="intro">
+                <p>Welcome to my academic portfolio. This website showcases my personal information, academic accomplishments, projects, and skills developed throughout my learning journey in Introduction to Computing.</p>
+            </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about">
+            <h3 class="section-title">2. ABOUT ME</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Personal Information</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Full Name</td><td>Francyl D. Remegio</td></tr>
+                        <tr><td>Course</td><td>Bachelor of Science in Entertainment and Multimedia Computing</td></tr>
+                        <tr><td>Year Level</td><td>1st Year College</td></tr>
+                        <tr><td>Section</td><td>1-B</td></tr>
+                        <tr><td>School</td><td>State University of Northern Negros</td></tr>
+                        <tr><td>Subject</td><td>Introduction to Computing</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACCOMPLISHMENTS -->
+        <section id="accomplishments">
+            <h3 class="section-title">3. ACADEMIC ACCOMPLISHMENTS</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activities</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Classroom Activities</td><td>Completed different academic exercises.</td></tr>
+                        <tr><td>Spreadsheet Activities</td><td>Practiced organizing and calculating data.</td></tr>
+                        <tr><td>Programming Exercises</td><td>Practiced basic Python programming.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h3 class="section-title">4. MY PROJECTS</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project Title</th>
+                            <th>Description</th>
+                            <th>Technology</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Student Grade Spreadsheet</td><td>A spreadsheet for organizing student grades.</td><td>Microsoft Excel</td></tr>
+                        <tr><td>Personal Website</td><td>A simple website showcasing my portfolio.</td><td>HTML</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h3 class="section-title">5. MY SKILLS</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Skills</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>HTML</td><td>Creating basic website structures.</td></tr>
+                        <tr><td>CSS</td><td>Basic website styling.</td></tr>
+                        <tr><td>Python</td><td>Writing basic computer programs.</td></tr>
+                        <tr><td>Microsoft Excel</td><td>Organizing and calculating data.</td></tr>
+                        <tr><td>Problem Solving</td><td>Understanding and solving problems.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REFLECTION -->
+        <section id="reflection">
+            <h3 class="section-title">6. MY REFLECTION</h3>
+            <div class="reflection">
+                <p>I learned the basics of computing, programming, and website development. I encountered challenges in understanding programming concepts and writing code. However, through practice and patience, I gradually improved my knowledge and skills. This subject helped me become more familiar with technology and encouraged me to continue learning and improving.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>THANK YOU FOR VISITING!</strong>
+        <div>Introduction to Computing</div>
+        <div>&copy; 2026 My Academic Portfolio</div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // HAMBURGER MENU
+        function toggleMenu() {
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("menu-overlay");
+            const button = document.getElementById("menuButton");
+
+            sidebar.classList.toggle("active");
+            overlay.classList.toggle("active");
+
+            const isOpen = sidebar.classList.contains("active");
+
+            button.setAttribute("aria-expanded", isOpen);
+            button.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            button.textContent = isOpen ? "✕" : "☰";
+        }
+
+        // CLOSE MENU
+        function closeMenu() {
+            document.getElementById("sidebar").classList.remove("active");
+            document.getElementById("menu-overlay").classList.remove("active");
+
+            const button = document.getElementById("menuButton");
+
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-label", "Open navigation menu");
+            button.textContent = "☰";
+        }
+
+        // CLOSE MENU USING ESCAPE KEY
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        // SCROLL REVEAL ANIMATION
+        const revealSections = document.querySelectorAll("main section");
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(
+                function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("show");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+            revealSections.forEach(function(section) {
+                section.classList.add("reveal");
+                revealObserver.observe(section);
+            });
+        }
+    </script>
+
+</body>
+</html>
